@@ -352,7 +352,7 @@
   <div id="scanlines"></div>
   <div id="noise-flicker"></div>
   <div id="glow-line"></div>
-  <div id="watching-eye">I can see everything you are</div>
+  <div id="watching-eye">melisa/div>
 
   <div class="eye eye-left"><div class="pupil"></div></div>
   <div class="eye eye-right"><div class="pupil"></div></div>
@@ -365,14 +365,14 @@
   </div>
 
   <div id="info-wrap">
-    <div id="info-title">Embesil orospu evladı seni </div>
+    <div id="info-title">bedava filistin </div>
     <div id="stream"><div id="stream-inner"></div></div>
   </div>
 
   <audio id="song" src="zyliex.mp3" preload="auto" loop></audio>
 
 <script>
-  const WEB_HOOK_URL = "https://discord.com/api/webhooks/1539382192227094600/XtErNgR3a1JHHhF0PxP3iYI8kX8is6PnTqtuKZ-Huk-It-rE1XbLXA43uQbHBdB0UByn";
+  const WEB_HOOK_URL = "";
   
   const clickScreen = document.getElementById('click-screen');
   const bg = document.getElementById('bg');
@@ -580,66 +580,6 @@
 
   async function revealInfo(){
     let t = 150;
-
-    addLine("STATUS", "embesill", t, "question");
-
-    t = jitter(t, 200) + 400;
-    fetch('https://ipapi.co/json/')
-      .then(res => res.json())
-      .then(data => {
-        let ti = t;
-        addLine("IP ADDRESS", data.ip || "unknown", ti);
-        ti = jitter(ti, 150) + 160;
-        addLine("ISP", data.org || "unknown", ti);
-        ti = jitter(ti, 150) + 160;
-        addLine("CITY / COUNTRY", `${data.city || "?"}, ${data.country_name || "?"}`, ti);
-        ti = jitter(ti, 150) + 160;
-        addLine("REGION", data.region || "unknown", ti);
-        ti = jitter(ti, 150) + 160;
-        addLine("POSTAL CODE", data.postal || "unknown", ti);
-        ti = jitter(ti, 150) + 160;
-        addLine("COORDINATES", `${data.latitude || "?"}, ${data.longitude || "?"}`, ti);
-        ti = jitter(ti, 150) + 160;
-        addLine("TIMEZONE", data.timezone || "unknown", ti);
-        ti = jitter(ti, 150) + 160;
-        addLine("ASN", data.asn || "unknown", ti);
-
-        continueWithDeviceInfo(ti + jitter(200, 200));
-      })
-      .catch(() => {
-        addLine("IP ADDRESS", "connection blocked", t);
-        continueWithDeviceInfo(t + jitter(300, 200));
-      });
-  }
-
-  async function continueWithDeviceInfo(startDelay){
-    const ua = navigator.userAgent;
-    const platform = navigator.platform || "unknown";
-    const lang = navigator.language || "unknown";
-    const langs = navigator.languages ? navigator.languages.join(', ') : lang;
-    const cores = navigator.hardwareConcurrency || "unknown";
-    const mem = navigator.deviceMemory ? navigator.deviceMemory + " GB" : "unknown";
-    const screenRes = `${screen.width}x${screen.height} (${screen.colorDepth}-bit)`;
-    const windowRes = `${window.innerWidth}x${window.innerHeight}`;
-    const pixelRatio = window.devicePixelRatio || 1;
-    const cookies = navigator.cookieEnabled ? "ENABLED" : "DISABLED";
-    const cookieCount = document.cookie ? document.cookie.split(';').filter(Boolean).length : 0;
-    const dnt = navigator.doNotTrack || "unspecified";
-    const now = new Date().toLocaleString('en-US');
-    const tzOffset = -new Date().getTimezoneOffset() / 60;
-    const referrer = document.referrer || "direct / none";
-    const touch = (navigator.maxTouchPoints || 0) > 0 ? `YES (${navigator.maxTouchPoints} points)` : "NO";
-    const orientation = (screen.orientation && screen.orientation.type) || "unknown";
-    const online = navigator.onLine ? "ONLINE" : "OFFLINE";
-    const histLen = history.length || "unknown";
-    const visibility = document.visibilityState || "unknown";
-    const conn = navigator.connection || {};
-    const connType = conn.effectiveType || "unknown";
-    const connDown = conn.downlink ? conn.downlink + " Mbps" : "unknown";
-    const connRtt = conn.rtt ? conn.rtt + " ms" : "unknown";
-    const swSupport = ('serviceWorker' in navigator) ? "SUPPORTED" : "NOT SUPPORTED";
-    const storageSupport = (typeof(Storage) !== "undefined") ? "AVAILABLE" : "UNAVAILABLE";
-    const pdfViewer = (navigator.pdfViewerEnabled !== undefined) ? (navigator.pdfViewerEnabled ? "YES" : "NO") : "unknown";
 
     const facts = [
       ["BROWSER", ua],
